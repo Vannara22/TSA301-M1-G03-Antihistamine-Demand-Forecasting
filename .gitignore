@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+.env.*
+*.pyc
+# Add private or restricted data paths here BEFORE adding files to Git.
