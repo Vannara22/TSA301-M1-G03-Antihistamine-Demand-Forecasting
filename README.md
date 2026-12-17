@@ -1,28 +1,42 @@
-# TSA301 — [Project title]
+# TSA301 — Forecasting Monthly Antihistamine Demand for a Community Pharmacy
 
-DSE Year 3 — M1 | Group [Gxx]
-
-Project Scaffold v9 (assessed work only) — companion to the TSA301 Final Project Guide v9 (15 December 2026). Replace bracketed text with your own project information.
+DSE Year 3 — M1 | Group G03
 
 ## Project overview
-[Real-world decision, problem, intended user and objective]
+A community pharmacy manager must decide each month how many antihistamine (allergy medicine, ATC group R06) units to order. Demand rises sharply in the spring allergy season and falls in winter: ordering too little causes stock-outs in April–June, and ordering too much ties up money and risks expired stock in winter. Our objective is to forecast next month's antihistamine sales from six years of the pharmacy's sales history, so the manager can order before the season turns. The forecast is one input to the order decision, not a guarantee of demand. Full proposal: [docs/project_proposal.md](docs/project_proposal.md).
 
-## Team
-Use your existing DSSA group.
+## Team Members
 | Name | GitHub username | Primary responsibility |
 |---|---|---|
-| ... | ... | ... |
+| Niem Vannara (team leader) | Vannara22 | [to assign] |
+| Thy Sovanrina | sovanrina-thy | [to assign] |
+| Doung Rachana | doungrachana69-jpg | [to assign] |
+| Bo Socheata | socheatabo62-ai | [to assign] |
+| Bunthoeurn Kouy Eng | elf896846-boop | [to assign] |
 
 ## Data and forecasting task
-- Source, licence and access date:
-- Time index, units and frequency:
-- Target variable:
-- Forecast horizon (number of periods):
-- Expected use of forecast:
-- Data quality and limitations:
+- **Source, licence and access date:** Kaggle "Pharma sales data" by Milan Zdravković, version 1 ([link](https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data)), CC BY-NC 4.0, accessed 17 December 2026. Built by the publisher from about 600,000 point-of-sale transactions of one pharmacy (57 drugs in 8 ATC groups), 2 January 2014 – 8 October 2019. The original files are in `data/raw/`; full record and retrieval steps: [data/README.md](data/README.md).
+- **Time index, units and frequency:** Calendar month; units sold per month; monthly. 69 complete months (January 2014 – September 2019), built by summing `salesdaily.csv`.
+- **Target variable:** Monthly antihistamine sales, column `R06` (units sold per month).
+- **Forecast horizon (number of periods):** 1 month ahead (h = 1); a new forecast is issued at the end of each month for the next month.
+- **Expected use of forecast:** Monthly antihistamine order quantity for the pharmacy: enough stock for the April–June allergy season without overstocking in winter.
+- **Data quality and limitations:**
+  - No missing days, duplicate dates or negative values in the daily file.
+  - The publisher's `salesmonthly.csv` does not match the daily file (33 of 70 months differ), so we build monthly totals from the daily file instead.
+  - About 1 January – 4 February 2017 contains values imputed by the publisher; we keep and flag them.
+  - Holiday closures appear as real zero-sales days.
+  - October 2019 is incomplete and excluded.
+  - The publisher's outlier treatment and imputation cannot be verified, because the raw transactions are not available.
+  - The data covers one pharmacy whose location is not stated, so results may not generalise.
 
 ## Methodology
-[EDA, preprocessing, baseline, selected model(s), chronological validation and leakage safeguards. Explain changes as you learn.]
+*Planned at A3.1; updated as the work progresses.*
+- **Chronological split (reserved 17 December 2026, before modelling EDA):** training January 2014 – September 2017 (45 months), validation October 2017 – September 2018 (12 months), test October 2018 – September 2019 (12 months). Observations are never shuffled.
+- **EDA (notebook 01):** data checks, a labelled time plot, a seasonal plot and an ACF, using the training period only.
+- **Preprocessing (notebook 02):** parse dates, sum `R06` by calendar month, drop the incomplete October 2019, and save the series to `data/processed/`. No observations are removed or invented by us.
+- **Baseline (notebook 03):** seasonal naïve (same month last year); naïve (last month) for reference.
+- **Taught model (notebook 04):** simple exponential smoothing and/or an AR model on a suitably transformed series, compared with the baseline on the same validation months. SARIMA (seasonal period 12) will be added after it is taught, if the seasonal evidence supports it.
+- **Evaluation (notebook 05):** MAE and RMSE in units/month on identical forecast months for every model, using only data available at each forecast origin. The test period is used once, after the model has been selected on validation.
 
 ## Results
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
@@ -46,7 +60,10 @@ Use your existing DSSA group.
 See [team contributions](docs/team_contributions.md).
 
 ## References and AI use
-[Acknowledge data, external code, tutorials, tools and AI assistance; explain how outputs were verified.]
+- **Data:** Zdravković, M. (2020). *Pharma sales data* [Dataset, version 1]. Kaggle. https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data. Licence: CC BY-NC 4.0.
+- **Drug classification:** WHO Collaborating Centre for Drug Statistics Methodology. *ATC/DDD Index* (Anatomical Therapeutic Chemical classification). https://atcddd.fhi.no/atc_ddd_index/
+- **Methods:** Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.). OTexts. https://otexts.com/fpp3/
+- **AI assistance:** Claude (Anthropic) was used to compare candidate datasets, run initial data-quality checks on the raw files and draft the proposal, data documentation and this README. The team reviewed these outputs; the data checks will be re-run and verified in `notebooks/project/01_data_exploration.ipynb`. [Team: add any other AI use and how you verified it.]
 
 ## Topic registration — 17 December 2026
 Check the class registration list. Submit one preferred and one alternative topic, with category, source link, target, frequency, horizon and intended decision. Maximum two groups per category; no substantially identical dataset, target and objective combinations. First suitable proposal receives priority. Status: Pending / Approved / Revise. Target approval by 18 December. While waiting, inspect candidate data, reserve test dates and set up GitHub; do not finalize models until approval. If still pending at A3.1, submit your best candidate and flag its status. Registration adds no marks. Register in the [M1 topic registration sheet](https://docs.google.com/spreadsheets/d/1nCiRvq373auDJNWjH5SGfOTTSDHQ-sJhOquAo9HRmwk/edit). Complete both dataset links and the intended decision.
