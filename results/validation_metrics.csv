@@ -1,0 +1,6 @@
+model,MAE,RMSE,bias,n
+AR(1) on seasonal difference,26.13,32.82,7.89,12
+Seasonal naive (baseline),26.4,33.9,14.33,12
+AR(2) on seasonal difference,26.97,34.47,8.97,12
+Naive (last month),27.95,45.05,1.77,12
+SES,27.95,45.05,1.77,12

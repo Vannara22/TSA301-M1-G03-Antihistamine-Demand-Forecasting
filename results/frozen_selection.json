@@ -1,0 +1,33 @@
+{
+  "frozen_on": "2026-12-21",
+  "selected_model": "AR(1) on seasonal difference",
+  "baseline": "Seasonal naive (baseline)",
+  "reference_models": [
+    "Naive (last month)"
+  ],
+  "target": "R06 antihistamine units sold per calendar month (sum of salesdaily.csv R06)",
+  "preprocessing": "daily R06 summed to calendar months; Oct 2019 dropped; no transformation, no imputation by us",
+  "protocol": "expanding-window rolling origin, horizon 1 month, origin = end of previous month",
+  "refit_rule": "refit on all observations up to the origin at every origin (actuals used only once observed)",
+  "selected_settings": "AutoReg(lags=1, trend=\"c\") on d_t = y_t - y_{t-12}; forecast = y_{t-12} + d_hat",
+  "selection_rule": "lowest validation MAE, must also beat baseline RMSE; else keep baseline",
+  "validation_period": "2017-10 to 2018-09",
+  "test_period": "2018-10 to 2019-09",
+  "metrics": [
+    "MAE",
+    "RMSE",
+    "bias (units/month)"
+  ],
+  "validation_metrics": {
+    "AR(1) on seasonal difference": {
+      "MAE": 26.13,
+      "RMSE": 32.82,
+      "bias": 7.89
+    },
+    "Seasonal naive (baseline)": {
+      "MAE": 26.4,
+      "RMSE": 33.9,
+      "bias": 14.33
+    }
+  }
+}
