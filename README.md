@@ -3,16 +3,16 @@
 DSE Year 3 — M1 | Group G03
 
 ## Project overview
-A community pharmacy manager must decide each month how many antihistamine (allergy medicine, ATC group R06) units to order. Demand rises sharply in the spring allergy season and falls in winter: ordering too little causes stock-outs in April–June, and ordering too much ties up money and risks expired stock in winter. Our objective is to forecast next month's antihistamine sales from six years of the pharmacy's sales history, so the manager can order before the season turns. The forecast is one input to the order decision, not a guarantee of demand. Full proposal: [docs/project_proposal.md](docs/project_proposal.md).
+A community pharmacy manager must decide each month how many antihistamine (allergy medicine, ATC group R06) units to order. Demand rises sharply in the spring allergy season and falls in winter: ordering too little causes stock-outs in April–June, and ordering too much ties up money and risks expired stock in winter. Our objective is to forecast next month's antihistamine sales from almost six years (69 months) of the pharmacy's sales history, so the manager can order before the season turns. The forecast is one input to the order decision, not a guarantee of demand. Full proposal: [docs/project_proposal.md](docs/project_proposal.md).
 
 ## Team Members
 | Name | GitHub username | Primary responsibility |
 |---|---|---|
-| Niem Vannara (team leader) | Vannara22 | [to assign] |
-| Thy Sovanrina | sovanrina-thy | [to assign] |
-| Doung Rachana | doungrachana69-jpg | [to assign] |
-| Bo Socheata | socheatabo62-ai | [to assign] |
-| Bunthoeurn Kouy Eng | elf896846-boop | [to assign] |
+| Niem Vannara (team leader) | Vannara22 | Evaluation and final forecast |
+| Thy Sovanrina | sovanrina-thy | Data and EDA |
+| Doung Rachana | doungrachana69-jpg | Models |
+| Bo Socheata | socheatabo62-ai | Models |
+| Bunthoeurn Kouy Eng | elf896846-boop | Baseline and figures |
 
 ## Data and forecasting task
 - **Source, licence and access date:** Kaggle "Pharma sales data" by Milan Zdravković, version 1 ([link](https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data)), CC BY-NC 4.0, accessed 17 December 2026. Built by the publisher from about 600,000 point-of-sale transactions of one pharmacy (57 drugs in 8 ATC groups), 2 January 2014 – 8 October 2019. The original files are in `data/raw/`; full record and retrieval steps: [data/README.md](data/README.md).
@@ -39,59 +39,84 @@ A community pharmacy manager must decide each month how many antihistamine (alle
 - **Evaluation (notebook 05):** MAE and RMSE in units/month on identical forecast months for every model, using only data available at each forecast origin. The test period is used once, after the model has been selected on validation.
 
 ## Results
+*To be filled in at A3.2 (validation) and A3.3 (test).* Every model is scored on the same forecast months, 1 month ahead, using only data available at each forecast origin: validation October 2017 – September 2018, test October 2018 – September 2019. Errors are in units per month.
+
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
 |---|---:|---:|---:|---:|
-| Naive baseline | | | | |
-| Selected model | | | | |
+| Seasonal naïve — baseline (same month last year) | | | | |
+| Naïve — reference (last month) | | | | |
+| Taught model (SES and/or AR, notebook 04) | | | | |
+| Selected model: [chosen on validation at A3.3] | | | | |
 
-[Compare models using identical evaluation timestamps, horizon and information available at forecast time. Interpret the results and link to plots.]
+The model is selected on validation only. Test columns are filled once, after that choice is frozen. The full table is saved as `results/model_comparison.csv` and the plots in `results/figures/`.
+
+[A3.3: interpret the comparison and link the actual-versus-forecast plots.]
 
 ## Final forecast and decision support
-[Forecast dates, units, interpretation, assumptions, limitations and practical use.]
+*To be completed at A4.1 (notebook 06).* The selected model is refitted on all 69 months (January 2014 – September 2019) and forecasts antihistamine sales for **October 2019**, the first month after the data, in units sold. The forecast and its prediction interval are saved to `results/forecasts.csv`. The pharmacy manager would use it as the starting point for the October order, together with stock on hand. The 8 recorded days of October 2019 are not used for fitting or scoring.
+
+[A4.1: add the forecast value and interval, interpretation, assumptions and limitations.]
 
 ## Repository setup and reproduction
-1. Extract the starter ZIP. Create one GitHub repository per group, named e.g. `TSA301-M1-G01-Crop-Price-Forecasting`. Upload the **contents** of the `tsa301-project` folder (not the ZIP). Include `.gitignore`. Private or public is acceptable; invite every team member and give the lecturer access. Keep restricted data and personal information out of Git.
-2. Clone your repository or download and extract its ZIP. From the repository root, install the packages: `python -m pip install -r requirements.txt`.
-3. Run `jupyter notebook`. Study the separately distributed TSA301 Learning Materials ZIP, then complete the assessed scaffolds in `notebooks/project/` in order. See [setup instructions](docs/getting_started.md) for local Jupyter and Colab.
-4. Do not upload the separate learning package to your project repository. Complete the TODOs and reasoning prompts in the project notebooks with your own permitted dataset. The project notebooks intentionally do not contain a complete forecasting solution. You may combine or rename them if your final workflow remains clearly ordered and runnable.
-5. Record exact Python/package versions, data retrieval instructions and any additional steps needed to reproduce the final results. Test the final workflow from a fresh copy of your repository.
+Repository: https://github.com/Vannara22/TSA301-M1-G03-Antihistamine-Demand-Forecasting
+
+1. Clone the repository and go into it:
+   `git clone https://github.com/Vannara22/TSA301-M1-G03-Antihistamine-Demand-Forecasting.git` then `cd TSA301-M1-G03-Antihistamine-Demand-Forecasting`
+2. Install the packages from the repository root: `python -m pip install -r requirements.txt`. Exact package versions will be pinned in `requirements.txt` before A4.1.
+3. Data: the original Kaggle files are already in `data/raw/` (CC BY-NC 4.0 allows non-commercial redistribution with credit). To download and check them again, follow [data/README.md](data/README.md).
+4. Run `jupyter notebook` and run the notebooks in `notebooks/project/` in order, 01 to 06 (see [Notebooks and run order](#notebooks-and-run-order)). Notebook 02 writes the monthly series to `data/processed/`; later notebooks read it from there and write outputs to `results/`.
+5. Google Colab: follow [docs/getting_started.md](docs/getting_started.md), using a ZIP of this repository (GitHub → Code → Download ZIP) and the folder path `/content/TSA301-M1-G03-Antihistamine-Demand-Forecasting-main`.
 
 ## Contributions
 See [team contributions](docs/team_contributions.md).
 
-## References and AI use
+## References
 - **Data:** Zdravković, M. (2020). *Pharma sales data* [Dataset, version 1]. Kaggle. https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data. Licence: CC BY-NC 4.0.
 - **Drug classification:** WHO Collaborating Centre for Drug Statistics Methodology. *ATC/DDD Index* (Anatomical Therapeutic Chemical classification). https://atcddd.fhi.no/atc_ddd_index/
 - **Methods:** Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.). OTexts. https://otexts.com/fpp3/
-- **AI assistance:** Claude (Anthropic) was used to compare candidate datasets, run initial data-quality checks on the raw files and draft the proposal, data documentation and this README. The team reviewed these outputs; the data checks will be re-run and verified in `notebooks/project/01_data_exploration.ipynb`. [Team: add any other AI use and how you verified it.]
 
 ## Topic registration — 17 December 2026
-Check the class registration list. Submit one preferred and one alternative topic, with category, source link, target, frequency, horizon and intended decision. Maximum two groups per category; no substantially identical dataset, target and objective combinations. First suitable proposal receives priority. Status: Pending / Approved / Revise. Target approval by 18 December. While waiting, inspect candidate data, reserve test dates and set up GitHub; do not finalize models until approval. If still pending at A3.1, submit your best candidate and flag its status. Registration adds no marks. Register in the [M1 topic registration sheet](https://docs.google.com/spreadsheets/d/1nCiRvq373auDJNWjH5SGfOTTSDHQ-sJhOquAo9HRmwk/edit). Complete both dataset links and the intended decision.
+Registered in the [M1 topic registration sheet](https://docs.google.com/spreadsheets/d/1nCiRvq373auDJNWjH5SGfOTTSDHQ-sJhOquAo9HRmwk/edit), category Public services and health.
+- **Preferred topic:** Monthly antihistamine (R06) demand for a community pharmacy. Dataset: [Kaggle Pharma sales data](https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data). Target R06 units sold per month, monthly, 1 month ahead. Decision: how many antihistamine units to order for next month.
+- **Alternative topic:** Monthly patient counts for one hospital medical-product series. Dataset: [Monash Hospital dataset](https://zenodo.org/records/4656014) (CC BY 4.0). Monthly, 1 month ahead. Decision: monthly stock planning for that product. This was our originally registered and approved topic.
+- **Status:** **Approved.** On 17 December 2026 we asked the lecturer to change our approved hospital topic to the pharmacy topic, and the lecturer approved the change.
 
-## Independent work schedule (M1)
-Revised release: 15 December. Regular class: Monday 07:00-11:00. Monday consultation sessions (21, 28 December) are subject to lecturer announcements; checkpoint deadlines are listed below.
-- 15–21 Dec: A3.1 — problem, data suitability, EDA, proposal and team roles.
-- 22–25 Dec: A3.2 — baseline and at least one previously learned model, preliminary comparison and team progress.
-- 26–30 Dec: A3.3 — validation, evaluation and interpretation.
-- 4 Jan: A4.1/A4.2 — final portfolio, team presentation and individual defence.
+Full registration record: [docs/project_proposal.md](docs/project_proposal.md#topic-registration-17-dec).
 
-### Separate learning materials (not assessed)
-The TSA301 Learning Materials ZIP contains worked data exploration and naive examples plus a guided exponential smoothing exercise. Keep that ZIP outside your project repository.
+## Project schedule (M1)
+Guide released 15 December 2026. Regular class: Monday 07:00–11:00. Consultation sessions on Monday 21 and 28 December follow lecturer announcements.
 
-### Assessed project scaffolds
-| Notebook under `notebooks/project/` | Checkpoint |
-|---|---|
-| `01_data_exploration.ipynb` | A3.1 |
-| `02_data_preparation.ipynb` | A3.2 |
-| `03_baseline_forecasting.ipynb` | A3.2 |
-| `04_model_implementation.ipynb` | A3.2 |
-| `05_model_evaluation.ipynb` | A3.3 |
-| `06_final_forecast.ipynb` | A4.1 / A4.2 |
+| Dates | Checkpoint | What we deliver |
+|---|---|---|
+| 17 Dec | Topic registration (ungraded) | Preferred and alternative topics registered; test dates reserved |
+| 15–21 Dec | A3.1 | Proposal, data documentation, notebook 01 (data checks and EDA on the training period), team roles and this README |
+| 22–25 Dec | A3.2 | Notebooks 02–04: monthly series, seasonal naïve and naïve baselines, SES and/or AR, preliminary validation MAE/RMSE |
+| 26–30 Dec | A3.3 | Notebook 05: full validation comparison, frozen model choice, one-time test evaluation, limitations |
+| 4 Jan 2027 | A4.1 / A4.2 | Notebook 06: October 2019 forecast, final README, `docs/presentation.pdf`, individual defence |
 
-Complete your own implementation and explain every choice. Guide v9 permits adapting the notebook names and layout; this scaffold uses six project notebooks and a separate learning package. No extra grading criteria apply. See [scaffold instructions](docs/scaffold_workflow.md).
-The examples use fictional data; they are not your project submission. Store your actual comparison table as `results/model_comparison.csv`, final future predictions as `results/forecasts.csv`, figures under `results/figures/`, and presentation slides as `docs/presentation.pdf`. ARIMA/SARIMA are not required for A3.2. Add methods later if appropriate. Keep test data untouched until final model selection. The submission channel and deadlines follow lecturer announcements.
+### Notebooks and run order
+All notebooks are in `notebooks/project/` and are run in this order.
 
-Full existing rubric descriptors: [docs/assessment_rubrics.md](docs/assessment_rubrics.md). Submit a repository link and dated commit/tag per checkpoint; grant lecturer access.
+| Notebook | What it does | Checkpoint |
+|---|---|---|
+| `01_data_exploration.ipynb` | Data checks, labelled time plot, seasonal plot and ACF (training period only) | A3.1 |
+| `02_data_preparation.ipynb` | Sum daily `R06` by calendar month, drop October 2019, save to `data/processed/` | A3.2 |
+| `03_baseline_forecasting.ipynb` | Seasonal naïve (baseline) and naïve (reference) forecasts for the validation months | A3.2 |
+| `04_model_implementation.ipynb` | SES and/or AR on a suitably transformed series; SARIMA later if taught and supported | A3.2 |
+| `05_model_evaluation.ipynb` | MAE/RMSE comparison, model selection on validation, one-time test evaluation | A3.3 |
+| `06_final_forecast.ipynb` | Refit the selected model on all 69 months and forecast October 2019 | A4.1 / A4.2 |
+
+Outputs: model comparison table `results/model_comparison.csv`, final forecast `results/forecasts.csv`, figures in `results/figures/`, presentation slides `docs/presentation.pdf`. The separate TSA301 Learning Materials (fictional practice data) are not part of this repository.
+
+### Checkpoint submissions
+Each checkpoint is submitted as the repository link plus a dated commit or tag, through the channel the lecturer announces. Rubric descriptors: [docs/assessment_rubrics.md](docs/assessment_rubrics.md).
+
+| Checkpoint | Commit or tag | Date submitted |
+|---|---|---|
+| A3.1 | | |
+| A3.2 | | |
+| A3.3 | | |
+| A4.1 / A4.2 | | |
 
 ## Assessment summary
 | Assessment | Mode | Course-grade weight | Deadline |

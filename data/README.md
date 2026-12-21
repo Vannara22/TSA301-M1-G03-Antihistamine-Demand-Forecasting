@@ -1,9 +1,14 @@
 # Data documentation
-Put your permitted project data in `raw/` or document authorized retrieval. The fictional practice dataset is in the separate Learning Materials ZIP; do not include it in this repository unless the lecturer has approved a synthetic-data project.
+This folder holds the data for our project, which forecasts monthly antihistamine (`R06`) sales for one community pharmacy.
 
-For your own data, record: original source URL, publisher, access date, licence/permission, time span, frequency, target, units, missing values, duplicates, and processing steps. If redistribution is restricted, do not commit the data; explain how an authorized user can retrieve it. Never commit private information, credentials or restricted data.
+| Folder | Contents |
+|---|---|
+| `raw/` | The four original Kaggle CSV files, unchanged (hourly, daily, weekly and monthly sales). The project uses only `salesdaily.csv`. |
+| `processed/` | The monthly `R06` series built by notebook 02 (A3.2). Empty until then. |
 
-## Dataset record (complete for your project)
+The files hold only timestamps and quantities sold per drug group: no personal information. The separate TSA301 Learning Materials (fictional practice data) are not included.
+
+## Dataset record
 - **Dataset title / provider / source URL / access date:** "Pharma sales data" (Kaggle dataset version 1, last updated 5 January 2020) / Milan Zdravković / https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data / accessed 17 December 2026.
 - **Licence or permission and retrieval steps:** CC BY-NC 4.0: non-commercial use and redistribution are allowed with credit to the author, so the original files are committed unchanged in `data/raw/`. To retrieve them again:
   1. Download from the Kaggle page (Download button), or without a Kaggle login:
@@ -18,7 +23,7 @@ For your own data, record: original source URL, publisher, access date, licence/
   | `salesmonthly.csv` | 70 | 1 month (labelled by the last day of the month) | `6cd482be4ba6511180d3b783222a223e` |
 
 - **Origin (as described by the publisher):** about 600,000 transactions (date and time of sale, drug brand name, quantity) exported from the point-of-sale system of one individual pharmacy, 2014–2019. 57 drugs were grouped into 8 ATC classes and resampled to hourly, daily, weekly and monthly totals. The publisher states the data is "already pre-processed", including outlier detection and treatment and missing-data imputation. The pharmacy's location is not stated; closures on 7 January and 19 December suggest a country that observes Orthodox Christian holidays (unverified).
-- **Time range / expected frequency / observation count:** 2 January 2014 08:00 – 8 October 2019 19:00. **Project series:** `R06` from `salesdaily.csv`, summed by calendar month = **69 complete months (January 2014 – September 2019)**. January 2014 starts on 2 January, but 1 January is a closure day every year, so the month is treated as complete. October 2019 (8 days) is excluded.
+- **Time range / expected frequency / observation count:** 2 January 2014 08:00 – 8 October 2019 19:00. **Project series:** `R06` from `salesdaily.csv`, summed by calendar month = **69 complete months (January 2014 – September 2019)**. January 2014 starts on 2 January, but 1 January is a closure day (zero sales) in 2015, 2016, 2018 and 2019 (the 2017 value falls inside the publisher-imputed period), so the month is treated as complete. October 2019 (8 days) is excluded.
 - **Column definitions and units:**
   - `datum`: timestamp. Format `M/D/YYYY` (daily, weekly), `M/D/YYYY H:MM` (hourly) or `YYYY-MM-DD` (monthly).
   - Eight drug-group columns, each giving the quantity sold in the period (units recorded by the point-of-sale system; fractional values occur and are not explained by the publisher):
@@ -52,5 +57,3 @@ For your own data, record: original source URL, publisher, access date, licence/
   Processing (notebook 02): parse `datum`; sum `R06` by calendar month; drop October 2019; save the monthly series to `data/processed/`. No values are removed or invented by us.
 - **Suitability for training, validation and test; seasonal cycles if relevant:** 69 monthly observations, about 5.75 yearly cycles, which meets the guide's suggested 5+ years for monthly data. Chronological split: training January 2014 – September 2017 (45 months, about 3.75 cycles), validation October 2017 – September 2018 (12 months), test October 2018 – September 2019 (12 months). Each evaluation period covers one full seasonal cycle.
 - **Reserved test dates (before modelling EDA):** October 2018 – September 2019, reserved 17 December 2026. EDA and model choices use the training period only; the test period is used once, after model selection.
-
-Suggested history (not a grading requirement): hourly 3+ months; daily 1+ year; weekly 2+ years; monthly 5+ years. Longer history may be needed for annual seasonality or long horizons.
