@@ -68,7 +68,7 @@ Repository: https://github.com/Vannara22/TSA301-M1-G03-Antihistamine-Demand-Fore
 5. Google Colab: follow [docs/getting_started.md](docs/getting_started.md), using a ZIP of this repository (GitHub → Code → Download ZIP) and the folder path `/content/TSA301-M1-G03-Antihistamine-Demand-Forecasting-main`.
 
 ## Contributions
-See [team contributions](docs/team_contributions.md).
+See [team contributions](docs/team_contributions.md). How we work on GitHub (branches, pull requests and tags): [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## References
 - **Data:** Zdravković, M. (2020). *Pharma sales data* [Dataset, version 1]. Kaggle. https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data. Licence: CC BY-NC 4.0.
