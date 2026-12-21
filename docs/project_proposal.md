@@ -14,7 +14,7 @@
   - About 1 January – 4 February 2017 contains values imputed by the publisher (long decimals such as 6.804166667); these are flagged, not removed.
   - 26 days have zero sales in every group, mostly public or religious holidays (1 Jan, 7 Jan, Easter, 1 May, 19 Dec): the pharmacy was closed, so these are kept as real zeros.
   - October 2019 has only 8 days of data and is excluded as an incomplete month.
-  - A time plot with labelled axes and units, a seasonal plot and an ACF of the training period are in `notebooks/project/01_data_exploration.ipynb` (in progress).
+  - A time plot with labelled axes and units, a seasonal plot and an ACF of the training period are in `notebooks/project/01_data_exploration.ipynb`, saved as `results/figures/01_training_time_plot.png`, `01_seasonal_plot.png` and `01_acf.png`.
 - **Initial observations and risks:** Training period only (January 2014 – September 2017, 45 months):
   - Mean 82 units/month (minimum 33, maximum 162).
   - Clear yearly seasonality: highest in May (average about 146 units), lowest in December (about 37 units).
@@ -36,7 +36,7 @@
   | Evaluation and comparison (notebook 05) | Niem Vannara |
   | Final forecast (notebook 06) | Niem Vannara |
 
-  Done (17 Dec): topics registered, raw data checked, test dates reserved, repository set up. Done (21 Dec): topic change approved by the lecturer; roles assigned and recorded here and in [team_contributions.md](team_contributions.md). To do for A3.1 (21 Dec): complete notebook 01 (checks and plots on training data only); submit. Next: notebooks 02–04 for A3.2 (25 Dec).
+  Done (17 Dec): topics registered, raw data checked, test dates reserved, repository set up. Done (21 Dec): topic change approved by the lecturer; roles assigned and recorded here and in [team_contributions.md](team_contributions.md); notebook 01 completed (data checks and plots on training data only). Next: submit A3.1 (21 Dec); notebooks 02–04 for A3.2 (25 Dec).
 - **Repository URL:** https://github.com/Vannara22/TSA301-M1-G03-Antihistamine-Demand-Forecasting
 
 ## Topic registration (17 Dec)
