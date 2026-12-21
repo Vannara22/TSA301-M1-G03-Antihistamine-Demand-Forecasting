@@ -1,7 +1,27 @@
+# Python and Jupyter
 __pycache__/
 .ipynb_checkpoints/
+*.pyc
+
+# Virtual environments (any of the common folder names)
 .venv/
+venv/
+env/
+
+# Secrets
 .env
 .env.*
-*.pyc
+
+# Operating system files (Windows and macOS)
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Personal editor and tool settings
+.vscode/
+.claude/settings.local.json
+
+# Office lock files, created while a .pptx or .docx is open (e.g. the presentation)
+~$*
+
 # Add private or restricted data paths here BEFORE adding files to Git.
