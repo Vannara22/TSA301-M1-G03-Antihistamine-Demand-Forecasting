@@ -20,7 +20,7 @@
   - Clear yearly seasonality: highest in May (average about 146 units), lowest in December (about 37 units).
   - The yearly level is fairly stable: February–September totals were 783, 862 and 782 units in 2015, 2016 and 2017.
   - A rough check inside the training period shows "same month last year" errs less than "last month" (MAE about 19 vs 24 units), which supports a seasonal baseline.
-  - Risks: only about 3.75 seasonal cycles in training; the publisher's preprocessing (outlier treatment and imputation) cannot be verified because the raw transactions are not available; one pharmacy only and its location is not stated, so results may not generalise; fractional units are undocumented; another group may register the same dataset.
+  - Risks: only about 3.75 seasonal cycles in training; the publisher's preprocessing (outlier treatment and imputation) cannot be verified because the raw transactions are not available; one pharmacy only and its location is not stated, so results may not generalise; fractional units are undocumented.
 - **Tentative baseline and model candidates (revise as you learn):**
   - Baseline: seasonal naïve (same month last year); naïve (last month) for reference.
   - Taught model for A3.2: simple exponential smoothing and/or an AR model on a suitably transformed series (for example, the seasonally differenced series), compared with the baseline on the same validation months. SES is expected to struggle with strong seasonality; we will report this rather than hide it.
@@ -30,15 +30,14 @@
 
   | Area | Responsible member |
   |---|---|
-  | Data checks and EDA (notebooks 01–02, `data/README.md`) | [to assign] |
-  | Baseline forecasting (notebook 03) | [to assign] |
-  | Model implementation (notebook 04) | [to assign] |
-  | Evaluation and comparison (notebook 05) | [to assign] |
-  | Final forecast, README and presentation (notebook 06, `docs/`) | [to assign] |
-  | Repository, reviews and contribution log (`docs/team_contributions.md`) | [to assign] |
+  | Data checks and EDA (notebooks 01–02, `data/README.md`) | Thy Sovanrina |
+  | Baseline forecasting and figures (notebook 03, `results/figures/`) | Bunthoeurn Kouy Eng |
+  | Model implementation (notebook 04) | Doung Rachana, Bo Socheata |
+  | Evaluation and comparison (notebook 05) | Niem Vannara |
+  | Final forecast (notebook 06) | Niem Vannara |
 
-  Next steps: 17 Dec — register the preferred and alternative topics and check for duplicates. 18 Dec — confirm approval, assign roles and record them in `docs/team_contributions.md`. 18–21 Dec — complete notebook 01 (checks and plots on training data only), finish the README, and submit A3.1 on 21 Dec.
-- **Repository URL:** https://github.com/Vannara22/tsa-final
+  Done (17 Dec): topics registered, raw data checked, test dates reserved, repository set up. Done (21 Dec): topic change approved by the lecturer; roles assigned and recorded here and in [team_contributions.md](team_contributions.md). To do for A3.1 (21 Dec): complete notebook 01 (checks and plots on training data only); submit. Next: notebooks 02–04 for A3.2 (25 Dec).
+- **Repository URL:** https://github.com/Vannara22/TSA301-M1-G03-Antihistamine-Demand-Forecasting
 
 ## Topic registration (17 Dec)
 - **Preferred topic and category:** Monthly antihistamine (R06) demand forecasting for a community pharmacy — Public services and health. If that category is full, register it under Retail and e-commerce (product demand).
@@ -47,24 +46,6 @@
 - **Target / frequency / horizon / intended decision for each:**
   - Preferred: R06 units sold per month / monthly / 1 month ahead / how many antihistamine units the pharmacy orders for next month.
   - Alternative: patients per month for one series, chosen by a fixed rule before any EDA (for example, the series with the highest mean count) / monthly / 1 month ahead / monthly stock planning for that product.
-- **Duplicate check (registration list):** Category capacity for Public services and health showed "Available" on 17 Dec 2026. [Confirm no other group lists this Kaggle dataset.]
-- **Approval status:** The original preferred topic (Monash hospital patient counts) was Approved. On 17 Dec 2026 we requested a change to the pharmacy antihistamine topic — Pending lecturer re-approval.
+- **Duplicate check (registration list):** Category capacity for Public services and health showed "Available" on 17 Dec 2026. No other group registered this Kaggle dataset or topic, and the lecturer approved it.
+- **Approval status:** The original preferred topic (Monash hospital patient counts) was Approved. On 17 Dec 2026 we requested a change to the pharmacy antihistamine topic — Approved by the lecturer.
 - **Final test dates reserved before model-selection EDA:** Test = October 2018 – September 2019 (12 months), reserved 17 Dec 2026. Validation = October 2017 – September 2018 (12 months). Training = January 2014 – September 2017 (45 months). October 2019 excluded (incomplete).
-
-## Topic suggestions (Guide v9)
-| Category | Example targets |
-|---|---|
-| Agricultural markets | Rice, cassava, pepper or vegetable prices |
-| Crop production | Harvest volume or crop yield |
-| Weather and climate | Temperature, rainfall, humidity |
-| Smart farming and irrigation | Soil moisture, irrigation demand, greenhouse temperature |
-| Energy | Electricity demand, solar generation, building power |
-| Water resources | Water consumption, river level, reservoir inflow |
-| Retail and e-commerce | Sales, demand, order volume |
-| Transportation | Traffic counts, bus ridership, passenger volume |
-| Environment | PM2.5, air quality index, waste collection |
-| Tourism and hospitality | Visitor arrivals, hotel occupancy |
-| Finance and economics | Exchange rates, inflation index, commodity prices |
-| Public services and health | Permitted aggregate clinic visits or service demand |
-
-Other suitable topics are welcome. Maximum two groups per category; no substantially identical dataset, target and objective combinations. Submit preferred and alternative topics by 17 Dec via the lecturer-announced registration channel. Target approval: 18 Dec. Pending groups may inspect data and set up GitHub, but should not finalize topic or models until approval. If still pending at A3.1, submit the best candidate and flag its status.
