@@ -113,7 +113,7 @@ Each checkpoint is submitted as the repository link plus a dated commit or tag, 
 
 | Checkpoint | Commit or tag | Date submitted |
 |---|---|---|
-| A3.1 | | |
+| A3.1 | Tag [`a3.1`](https://github.com/Vannara22/TSA301-M1-G03-Antihistamine-Demand-Forecasting/tree/a3.1) (commit `fab9c7c`) | 2026-12-21 |
 | A3.2 | | |
 | A3.3 | | |
 | A4.1 / A4.2 | | |
