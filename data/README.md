@@ -4,7 +4,7 @@ This folder holds the data for our project, which forecasts monthly antihistamin
 | Folder | Contents |
 |---|---|
 | `raw/` | The four original Kaggle CSV files, unchanged (hourly, daily, weekly and monthly sales). The project uses only `salesdaily.csv`. |
-| `processed/` | The monthly `R06` series built by notebook 02 (A3.2). Empty until then. |
+| `processed/` | `r06_monthly_train_valid.csv`: the monthly `R06` series for training and validation only (Jan 2014 – Sep 2018, 57 rows), built by notebook 02 with `src/prepare_data.py`. Test months are not saved. |
 
 The files hold only timestamps and quantities sold per drug group: no personal information. The separate TSA301 Learning Materials (fictional practice data) are not included.
 
