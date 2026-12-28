@@ -27,6 +27,10 @@ TRAIN = ('2014-01', '2017-09')        # 45 months: models learn from this
 VALID = ('2017-10', '2018-09')        # 12 months: compare models
 TEST = ('2018-10', '2019-09')         # 12 months: used once, at the very end
 
+# Block of days filled in by the publisher (data/README.md). The dates are approximate.
+IMPUTED_START = '2017-01-01'
+IMPUTED_END = '2017-02-04'
+
 PREPARED_FILE = Path('data') / 'processed' / 'r06_monthly_train_valid.csv'
 
 
@@ -62,13 +66,17 @@ def make_monthly(daily):
 
 
 def count_imputed_days(daily):
-    """Per month: how many days have an R06 value with more than 2 decimals.
+    """Per month: how many days were probably filled in by the publisher. We only flag them.
 
-    Those values were filled in by the publisher (e.g. 2.083333). We only flag them.
+    A day is flagged if its R06 value has more than 2 decimals (e.g. 2.083333)
+    OR it is inside the filled block (about 1 Jan - 4 Feb 2017, approximate dates).
+    The second rule is needed because an average can also be a short number (e.g. 2.5 or 0).
     """
     value_x100 = (daily[TARGET] * 100).round(6)
     many_decimals = (value_x100 % 1) != 0
-    counts = many_decimals.resample('MS').sum().loc[:LAST_FULL_MONTH].astype(int)
+    in_block = (daily.index >= IMPUTED_START) & (daily.index <= IMPUTED_END)
+    flagged = many_decimals | in_block
+    counts = flagged.resample('MS').sum().loc[:LAST_FULL_MONTH].astype(int)
     counts.index.name = 'month'
     counts.name = 'publisher_imputed_days'
     return counts
