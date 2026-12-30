@@ -1,0 +1,39 @@
+{
+  "decision_date": "2026-12-30",
+  "target": "R06 units sold per calendar month (daily R06 summed by month)",
+  "selected_model": "AR(1)",
+  "selected_settings": "AR(1) with a constant on d(t) = y(t) - y(t-12), fitted by least squares; forecast = y(t-12) + d_hat(t)",
+  "baseline": "seasonal_naive",
+  "reference_model": "naive",
+  "preprocessing": "src/prepare_data.py; no log transform, no outlier removal, October 2019 dropped",
+  "horizon_months": 1,
+  "protocol": "rolling origin, expanding window; origin = last day of the month before the target",
+  "refit_rule": "refit AR(1) at every origin on all months up to the origin; model type and order stay fixed",
+  "selection_rule": "lower validation MAE and lower validation RMSE than the baseline; then lowest RMSE; otherwise keep the baseline",
+  "validation_period": [
+    "2017-10",
+    "2018-09"
+  ],
+  "test_period": [
+    "2018-10",
+    "2019-09"
+  ],
+  "metrics": "MAE (main), RMSE and bias in units per month; MAE and RMSE for Mar-Jun",
+  "validation_metrics": {
+    "AR(1)": {
+      "MAE": 26.13,
+      "RMSE": 32.82,
+      "Bias": 7.89
+    },
+    "seasonal_naive": {
+      "MAE": 26.4,
+      "RMSE": 33.9,
+      "Bias": 14.33
+    },
+    "naive": {
+      "MAE": 27.95,
+      "RMSE": 45.05,
+      "Bias": 1.77
+    }
+  }
+}
