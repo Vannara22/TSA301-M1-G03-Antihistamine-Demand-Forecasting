@@ -6,8 +6,8 @@ Group G03's record of who did what, with evidence. Each member adds a row for ev
 |---|---|
 | Data checks and EDA (notebooks 01–02, `data/README.md`) | Thy Sovanrina |
 | Baseline forecasting and figures (notebook 03, `results/figures/`) | Bunthoeurn Kouy Eng |
-| Model implementation (notebook 04) | Doung Rachana, Bo Socheata |
-| Evaluation and comparison (notebook 05) | Niem Vannara |
+| Model implementation (notebook 04) | Bo Socheata |
+| Evaluation and comparison (notebook 05) | Doung Rachana (validation and model freeze), Niem Vannara (test evaluation) |
 | Final forecast (notebook 06) | Niem Vannara |
 
 Members: Niem Vannara (team leader, Vannara22), Thy Sovanrina (sovanrina-thy), Doung Rachana (doungrachana69-jpg), Bo Socheata (socheatabo62-ai), Bunthoeurn Kouy Eng (elf896846-boop).
