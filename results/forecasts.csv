@@ -1,0 +1,3 @@
+origin,target_month,horizon_months,model,role,forecast_units,lower_80,upper_80
+2019-09-30,2019-10,1,seasonal_naive,main,76.9,59.2,125.7
+2019-09-30,2019-10,1,AR(1),comparison,85.4,50.1,125.4
