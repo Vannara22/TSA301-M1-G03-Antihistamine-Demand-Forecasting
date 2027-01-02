@@ -53,6 +53,7 @@ The model was selected on validation only, and the test months were scored after
 **What the results show:**
 - **Validation:** AR(1) was the only model with both a lower MAE and a lower RMSE than the baseline, but the gain was small (0.3 units of MAE, about 1%). SES had the lowest MAE, but a higher RMSE than the baseline.
 - **Test:** the gain did not hold. AR(1) was worse than seasonal naïve on both MAE (29.7 against 27.6) and RMSE (38.6 against 37.8). Before opening the test we had decided that, in this case, "same month last year" is the safer rule for the manager.
+- **Why not naïve?** It has the lowest test MAE (27.4), but by far the worst validation RMSE (45.0). Switching to it now would mean choosing a model from the test result. Going back to seasonal naïve is different, because we wrote that rule before opening the test.
 - **Spring is the hard part:** the March–June test MAE is 53.7 units for seasonal naïve and 59.0 for AR(1), about twice the error of the whole year, because the start and size of the allergy season change from year to year.
 - **Limits:** there are only 12 validation and 12 test months, each with one spring, so one unusual season can decide the ranking.
 
